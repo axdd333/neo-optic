@@ -239,7 +239,7 @@ export function WaitlistForm({
   const inviteLink =
     typeof window !== "undefined"
       ? `${window.location.origin}/?ref=${referralCode}`
-      : `https://optic.app/?ref=${referralCode}`;
+      : `https://tryoptic.cc/?ref=${referralCode}`;
 
   const handleCopyInvite = async () => {
     try {

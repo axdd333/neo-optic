@@ -18,7 +18,7 @@ export async function sendWaitlistConfirmationEmail({
     return;
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://optic.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tryoptic.cc";
   const from = process.env.RESEND_FROM_EMAIL ?? "Optic <hello@optic.app>";
   const inviteUrl = `${baseUrl}/?ref=${encodeURIComponent(referralCode)}`;
   const unsubscribeUrl = `${baseUrl}/api/v1/waitlist/unsubscribe?token=${encodeURIComponent(unsubscribeToken)}`;

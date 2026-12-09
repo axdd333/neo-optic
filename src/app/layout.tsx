@@ -14,7 +14,7 @@ const plexMono = IBM_Plex_Mono({
   adjustFontFallback: false,
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://optic.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tryoptic.cc";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

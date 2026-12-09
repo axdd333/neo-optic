@@ -19,7 +19,7 @@ import { toMetadata } from "@/lib/page-meta";
 
 export const metadata = toMetadata(home.meta);
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://optic.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tryoptic.cc";
 
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",

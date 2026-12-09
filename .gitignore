@@ -3,10 +3,11 @@
 /.pnp
 .pnp.*
 
-# Next.js
+# Next.js & Vercel
 /.next/
 /out/
 /build
+/.vercel
 next-env.d.ts
 
 # Environment
