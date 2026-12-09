@@ -1,0 +1,74 @@
+[
+  {
+    "name": "lens-career",
+    "file": "/images/site/lens-career.png",
+    "fileDark": "/images/site/lens-career-dark.png",
+    "alt": "Engraving of a vintage desk lamp shining on a stack of papers",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "name": "lens-founder",
+    "file": "/images/site/lens-founder.png",
+    "fileDark": "/images/site/lens-founder-dark.png",
+    "alt": "Engraving of a small presentation easel holding a blank chart board",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "name": "lens-visa",
+    "file": "/images/site/lens-visa.png",
+    "fileDark": "/images/site/lens-visa-dark.png",
+    "alt": "Engraving of a closed passport with a luggage tag",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "name": "lens-privacy",
+    "file": "/images/site/lens-privacy.png",
+    "fileDark": "/images/site/lens-privacy-dark.png",
+    "alt": "Engraving of an antique brass keyhole plate",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "name": "trust-lock",
+    "file": "/images/site/trust-lock.png",
+    "fileDark": "/images/site/trust-lock-dark.png",
+    "alt": "Engraving of a closed padlock resting on a folded letter",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "name": "product-archive",
+    "file": "/images/site/product-archive.png",
+    "fileDark": "/images/site/product-archive-dark.png",
+    "alt": "Engraving of a cardboard archive box with fanned index cards",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "name": "partners-building",
+    "file": "/images/site/partners-building.png",
+    "fileDark": "/images/site/partners-building-dark.png",
+    "alt": "Engraving of a classical university building with columns",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "name": "company-lens",
+    "file": "/images/site/company-lens.png",
+    "fileDark": "/images/site/company-lens-dark.png",
+    "alt": "Engraving of an antique brass optical magnifying loupe",
+    "width": 768,
+    "height": 768
+  },
+  {
+    "name": "empty-state",
+    "file": "/images/site/empty-state.png",
+    "fileDark": "/images/site/empty-state-dark.png",
+    "alt": "Engraving of a single open empty envelope",
+    "width": 768,
+    "height": 768
+  }
+]
