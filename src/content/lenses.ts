@@ -62,22 +62,22 @@ export const lenses: Record<LensId, LensPage> = {
       findingsLabel: "What a recruiter may notice",
       findings: [
         {
-          label: "Two date mismatches",
+          label: "Role dates disagree",
           detail: "Your resume says May 2023. Your public profile says January 2024.",
           tone: "amber",
         },
         {
-          label: "Broad positioning",
-          detail: "Your pinned repos and bio lean toward design, not backend work.",
+          label: "Mixed positioning",
+          detail: "Your pinned repos and bio point in different directions.",
           tone: "neutral",
         },
         {
-          label: "Recent work is hard to find",
-          detail: "Your latest engineering impact sits below older hobby threads.",
+          label: "Latest work is hard to see",
+          detail: "Your newest engineering project is several clicks down your GitHub profile.",
           tone: "amber",
         },
       ],
-      focus: "Align the two role dates, then pin one concrete systems project.",
+      focus: "Align the role dates, then pin one concrete systems project.",
     },
     sources: {
       body: "Start with what's public. Add more if you like.",
