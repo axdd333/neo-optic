@@ -261,7 +261,7 @@ export function WaitlistForm({
               <label htmlFor={inputId} className="field-label">
                 Email address <span aria-hidden="true">*</span>
               </label>
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
                 <input
                   ref={emailInputRef}
                   id={inputId}
@@ -282,6 +282,15 @@ export function WaitlistForm({
                   }
                   className="field-input flex-1"
                 />
+                <Button
+                  type="submit"
+                  variant={buttonVariant}
+                  loading={submitting}
+                  loadingLabel="Registering"
+                  className="shrink-0"
+                >
+                  {submitLabel}
+                </Button>
               </div>
             </div>
 
@@ -306,18 +315,6 @@ export function WaitlistForm({
                 <Link href="/legal/privacy">Privacy Notice</Link>.
               </span>
             </label>
-
-            <div>
-                <Button
-                  type="submit"
-                  variant={buttonVariant}
-                  loading={submitting}
-                  loadingLabel="Registering"
-                  className="shrink-0"
-                >
-                  {submitLabel}
-                </Button>
-            </div>
 
             {fieldError && (
               <p id={`${inputId}-error`} role="alert" className="field-error">

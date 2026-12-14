@@ -23,9 +23,8 @@ export interface WindowProps extends Omit<React.HTMLAttributes<HTMLElement>, "ti
 }
 
 /**
- * The basic surface: double white rule + 3px ring + hard drop shadow.
- * When `title` is a string and the window is a landmark-ish element, the
- * legend labels the region via aria-labelledby.
+ * OG double-ruled Turbo Vision window enhanced with 2x2 pixel-dithered
+ * halftone drop shadow, surface texturing, and corner [■] frame glyph.
  */
 export function Window({
   title,
@@ -46,17 +45,34 @@ export function Window({
   const Tag = as;
   const Legend = titleAs;
   const labelled =
-    title != null && !rest["aria-label"] && !rest["aria-labelledby"] && (as === "section" || as === "aside" || as === "nav");
+    title != null &&
+    !rest["aria-label"] &&
+    !rest["aria-labelledby"] &&
+    (as === "section" || as === "aside" || as === "nav");
 
   return (
     <Tag
       {...rest}
       aria-labelledby={labelled ? legendId : rest["aria-labelledby"]}
-      className={cn("win", toneClass(tone), nested && "win--nested", flush && "win--flush", className)}
+      className={cn(
+        "win",
+        toneClass(tone),
+        nested && "win--nested",
+        flush && "win--flush",
+        className
+      )}
     >
       {backdrop}
+      {!nested && titleAlign !== "left" ? (
+        <span aria-hidden="true" className="win__corner">
+          [■]
+        </span>
+      ) : null}
       {title != null ? (
-        <Legend id={legendId} className={cn("win__legend", titleAlign === "left" && "win__legend--left")}>
+        <Legend
+          id={legendId}
+          className={cn("win__legend", titleAlign === "left" && "win__legend--left")}
+        >
           {title}
         </Legend>
       ) : null}
@@ -67,16 +83,12 @@ export function Window({
 }
 
 export interface PanelProps extends React.HTMLAttributes<HTMLElement> {
-  /** Omit for a transparent sunken panel that inherits the window tone. */
   tone?: WindowTone;
-  /** Dashed outline instead of the bevel. */
   flat?: boolean;
-  /** Small label at the top of the panel. */
   label?: React.ReactNode;
   as?: "div" | "section" | "article" | "aside" | "figure";
 }
 
-/** Sunken (inset-bevel) area inside a window. */
 export function Panel({ tone, flat, label, as = "div", className, children, ...rest }: PanelProps) {
   const Tag = as;
   return (

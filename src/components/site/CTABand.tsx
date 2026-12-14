@@ -3,6 +3,7 @@ import { cn } from "@/lib/cn";
 import { Window } from "./Window";
 import { ButtonLink } from "./Button";
 import { Eyebrow } from "./Text";
+import { CRTGlow } from "@/components/fx/CRTGlow";
 import type { LinkItem, WindowTone } from "./types";
 
 export interface CTABandProps {
@@ -59,6 +60,8 @@ export function CTABand({
       id={id}
       tone={tone}
       title={windowTitle}
+      titleRight="FREE · 18+"
+      backdrop={tone === "blue" || tone === "black" ? <CRTGlow /> : undefined}
       aria-labelledby={headingId}
       className={cn("scroll-mt-24", className)}
     >

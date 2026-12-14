@@ -1,10 +1,8 @@
-import { lensOrder, lenses } from "./lenses";
 import { contact, cta, ctaNotes, pageMeta } from "./site";
 import type {
   FaqItem,
   Hero,
   Item,
-  LinkedItem,
   SampleCard,
   SectionIntro,
   Step,
@@ -16,33 +14,18 @@ export const home = {
   hero: {
     eyebrow: "Optic · Early access",
     title: "Read your footprint before others do.",
-    body: "Recruiters, investors and visa screeners look you up. Optic shows you what they're likely to conclude, privately, with a calm plan for what to change.",
-    primary: cta.join,
+    body: "Recruiters, landlords, investors, visa screeners and AI assistants all look you up. Optic shows you what they're likely to find and conclude, privately, with a calm plan for what to change.",
+    primary: { text: "Save my place", href: "/#join" },
     secondary: { text: "See how it works", href: "/product" },
-    hermesNote: { text: "Arriving first as a plugin for Hermes Agent", href: "/hermes" },
-    trust: ["Your archives stay on your device", "Nothing is shared without your OK", "For yourself only · 18+"],
+    hermesNote: { text: "Live now: Optic for Hermes v0.5.1 plugin", href: "/hermes" },
+    trust: ["Your archives will stay on your device", "Nothing will be shared without your OK", "For yourself only · 18+"],
   } satisfies Hero,
 
   problem: {
     eyebrow: "Why it matters",
     title: "You know what you meant. A stranger only sees what's left.",
-    body: "An old reply makes sense to you. To someone with five minutes and your name, it can tell a different story.",
+    body: "You wrote it on a long night, about a bad week, and it still makes sense to you. The sentence hasn't changed. The reader has: a stranger with five minutes and your name, meeting it cold.",
   } satisfies SectionIntro,
-
-  lenses: {
-    intro: {
-      eyebrow: "Four lenses",
-      title: "Choose who's reading.",
-      body: "Each lens looks at your footprint the way one kind of reviewer would.",
-    } satisfies SectionIntro,
-    items: lensOrder.map(
-      (id): LinkedItem => ({
-        title: lenses[id].name,
-        body: lenses[id].teaser,
-        link: { text: `The ${lenses[id].name} lens`, href: lenses[id].href },
-      }),
-    ),
-  },
 
   howItWorks: {
     intro: {
@@ -135,9 +118,9 @@ export const home = {
 
   hermes: {
     intro: {
-      eyebrow: "Coming first",
+      eyebrow: "Available now · v0.5.1",
       title: "Optic for Hermes.",
-      body: "Our first release is a plugin for Hermes Agent, the open-source AI agent by Nous Research. Ask your agent how your footprint reads, right where you already work.",
+      body: "Our first release is live: an open-source plugin for Hermes Agent, the open-source AI agent by Nous Research. Ask your agent how your footprint reads, right where you already work.",
     } satisfies SectionIntro,
     link: cta.hermes,
   },

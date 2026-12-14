@@ -103,14 +103,22 @@ export function PageHero({
   );
 }
 
-/** "[x] Raw archives stay on your device" row. */
-export function TrustList({ items, className }: { items: string[]; className?: string }) {
+/** Reassurance row. The default "[x]" reads as ticked, so a page can pass its own `marker`. */
+export function TrustList({
+  items,
+  className,
+  marker = "[x]",
+}: {
+  items: string[];
+  className?: string;
+  marker?: string;
+}) {
   return (
     <ul className={cn("trust-list", className)}>
       {items.map((t) => (
         <li key={t}>
           <span aria-hidden="true" className="marker">
-            [x]{" "}
+            {marker}{" "}
           </span>
           {t}
         </li>

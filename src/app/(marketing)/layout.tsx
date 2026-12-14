@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SiteFooter, SiteHeader } from "@/components/site";
+import { HermesPopup, SiteFooter, SiteHeader } from "@/components/site";
 import { footer, nav, navCta } from "@/content";
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
@@ -13,6 +13,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
         disclaimer={footer.disclaimer}
         statusLine={footer.legalLine}
       />
+      <HermesPopup />
     </>
   );
 }

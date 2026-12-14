@@ -44,7 +44,7 @@ export function LensMirror() {
         body={home.problem.body}
       />
 
-      <div className="mb-8 flex justify-center">
+      <div className="mb-4 flex justify-center">
         <div role="tablist" aria-label="Choose a review lens" onKeyDown={onKeyDown} className="tabs">
           {ITEMS.map((l, i) => {
             const selected = i === active;
@@ -83,7 +83,7 @@ export function LensMirror() {
           focus={lens.sample.focus}
           note={lensLabels.sampleNote}
         />
-        <p className="mt-6 text-center">
+        <p className="mt-4 text-center">
           <Link href={lens.href}>
             {lens.teaser} <span aria-hidden="true">→</span>
           </Link>

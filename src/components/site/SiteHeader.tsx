@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { buttonClass } from "./Button";
+import { HermesMarquee } from "./HermesBroadcast";
 import type { LinkItem, NavItem } from "./types";
 
 export const DEFAULT_NAV: NavItem[] = [
@@ -30,11 +31,9 @@ export const DEFAULT_NAV_CTA: LinkItem = { text: "Join the waitlist", href: "/#j
 export interface SiteHeaderProps {
   items?: NavItem[];
   cta?: LinkItem;
-  /** Wordmark text. */
   brand?: string;
 }
 
-/** Turbo Vision hotkey: first letter in DOS red (yellow when highlighted). */
 function Hot({ text }: { text: string }) {
   return (
     <>
@@ -47,7 +46,6 @@ function Hot({ text }: { text: string }) {
 const isActive = (pathname: string, href: string) =>
   href !== "/" && (pathname === href || pathname.startsWith(`${href}/`));
 
-/** Jump to this page's #join section if it has one; otherwise navigate. */
 function useJoinClick(href: string) {
   return React.useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -67,17 +65,19 @@ function useJoinClick(href: string) {
 }
 
 /**
- * Grey Turbo-Vision menu bar. Sticky; active route in navy; "Lenses" is a
- * disclosure drop-down (click / Enter / Space / ↓ to open, ↑↓ to move,
- * Esc to close). Below 960px the items collapse into a "Menu" panel.
+ * OG Grey Turbo-Vision menu bar with live CRT toggle + docked Optic for Hermes v0.5.1 marquee.
  */
-export function SiteHeader({ items = DEFAULT_NAV, cta = DEFAULT_NAV_CTA, brand = "Optic" }: SiteHeaderProps) {
+export function SiteHeader({
+  items = DEFAULT_NAV,
+  cta = DEFAULT_NAV_CTA,
+  brand = "Optic",
+}: SiteHeaderProps) {
   const pathname = usePathname() ?? "/";
   const baseId = React.useId();
 
-  // Open state is tied to the path it was opened on, so navigation closes it.
   const [menu, setMenu] = React.useState<{ id: string; path: string } | null>(null);
   const [mobile, setMobile] = React.useState<string | null>(null);
+  const [crtOn, setCrtOn] = React.useState(true);
   const openId = menu?.path === pathname ? menu.id : null;
   const mobileOpen = mobile === pathname;
 
@@ -86,12 +86,15 @@ export function SiteHeader({ items = DEFAULT_NAV, cta = DEFAULT_NAV_CTA, brand =
   const buttonRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
   const onJoin = useJoinClick(cta.href);
 
+  React.useEffect(() => {
+    document.documentElement.dataset.crt = crtOn ? "on" : "off";
+  }, [crtOn]);
+
   const close = React.useCallback((returnFocus?: string) => {
     setMenu(null);
     if (returnFocus) buttonRefs.current[returnFocus]?.focus();
   }, []);
 
-  // Outside click closes the drop-down.
   React.useEffect(() => {
     if (!openId) return;
     const onDown = (e: PointerEvent) => {
@@ -104,14 +107,12 @@ export function SiteHeader({ items = DEFAULT_NAV, cta = DEFAULT_NAV_CTA, brand =
     return () => document.removeEventListener("pointerdown", onDown);
   }, [openId]);
 
-  // Move focus into the menu when it was opened from the keyboard.
   React.useEffect(() => {
     if (!openId || !focusFirst.current) return;
     focusFirst.current = false;
     menuRefs.current[openId]?.querySelector<HTMLAnchorElement>("a")?.focus();
   }, [openId]);
 
-  // Escape closes the mobile panel.
   React.useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -159,8 +160,11 @@ export function SiteHeader({ items = DEFAULT_NAV, cta = DEFAULT_NAV_CTA, brand =
           <ul className="menubar__list">
             {items.map((item, idx) => {
               const id = `m${idx}`;
-              const active = isActive(pathname, item.href) || item.children?.some((c) => isActive(pathname, c.href));
+              const active =
+                isActive(pathname, item.href) ||
+                item.children?.some((c) => isActive(pathname, c.href));
               if (!item.children?.length) {
+                const isHermes = item.href === "/hermes";
                 return (
                   <li key={item.href} className="menubar__item">
                     <Link
@@ -168,7 +172,10 @@ export function SiteHeader({ items = DEFAULT_NAV, cta = DEFAULT_NAV_CTA, brand =
                       className="menubar__link"
                       aria-current={active ? "page" : undefined}
                     >
-                      <Hot text={item.text} />
+                      <span>
+                        <Hot text={item.text} />
+                      </span>
+                      {isHermes ? <span className="menubar__tag">v0.5.1</span> : null}
                     </Link>
                   </li>
                 );
@@ -180,7 +187,8 @@ export function SiteHeader({ items = DEFAULT_NAV, cta = DEFAULT_NAV_CTA, brand =
                   key={item.href}
                   className="menubar__item"
                   onBlur={(e) => {
-                    if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) setMenu(null);
+                    if (open && !e.currentTarget.contains(e.relatedTarget as Node | null))
+                      setMenu(null);
                   }}
                 >
                   <button
@@ -204,7 +212,9 @@ export function SiteHeader({ items = DEFAULT_NAV, cta = DEFAULT_NAV_CTA, brand =
                       }
                     }}
                   >
-                    <Hot text={item.text} />
+                    <span>
+                      <Hot text={item.text} />
+                    </span>
                     <span aria-hidden="true" className="menubar__caret">
                       ▼
                     </span>
@@ -239,7 +249,21 @@ export function SiteHeader({ items = DEFAULT_NAV, cta = DEFAULT_NAV_CTA, brand =
           </ul>
         </nav>
 
-        <Link href={cta.href} onClick={onJoin} className={cn(buttonClass({ size: "sm" }), "menubar__cta")}>
+        <button
+          type="button"
+          className="menubar__crt"
+          aria-pressed={crtOn}
+          onClick={() => setCrtOn((v) => !v)}
+          aria-label={crtOn ? "Disable CRT scanline texture" : "Enable CRT scanline texture"}
+        >
+          CRT:{crtOn ? "ON" : "OFF"}
+        </button>
+
+        <Link
+          href={cta.href}
+          onClick={onJoin}
+          className={cn(buttonClass({ size: "sm" }), "menubar__cta")}
+        >
           {cta.text.startsWith("Join ") ? (
             <>
               Join<span className="menubar__cta-long">{cta.text.slice(4)}</span>
@@ -314,15 +338,11 @@ export function SiteHeader({ items = DEFAULT_NAV, cta = DEFAULT_NAV_CTA, brand =
           }}
           className={cn(buttonClass({ block: true }), "mobile-menu__cta")}
         >
-          {cta.text.startsWith("Join ") ? (
-            <>
-              Join<span className="menubar__cta-long">{cta.text.slice(4)}</span>
-            </>
-          ) : (
-            cta.text
-          )}
+          {cta.text}
         </Link>
       </nav>
+
+      <HermesMarquee />
     </header>
   );
 }

@@ -132,9 +132,9 @@ export const pageMeta = {
   },
   hermes: {
     path: "/hermes",
-    title: "Optic for Hermes: coming first",
+    title: "Optic for Hermes v0.5.1: available now",
     description:
-      "Optic's footprint lenses, as a plugin for Hermes Agent. Our first release. Join the waitlist to hear when it's ready.",
+      "Optic's open-source footprint audit plugin for Hermes Agent. Local first, available now on GitHub.",
   },
   trust: {
     path: "/trust",
