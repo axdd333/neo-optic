@@ -355,6 +355,7 @@ a.menu__link:is(:hover,:focus-visible,[aria-current]) {
 .win__body { position: relative; padding: clamp(18px, 3.2vw, 52px); min-width: 0; }
 .win--flush > .win__body { padding: 0; }
 .win--nested, .panel {
+  min-width: 0;
   background: white;
   border: 1px solid #a2adbc;
   border-radius: 7px;
