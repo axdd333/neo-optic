@@ -39,7 +39,7 @@ export default function HermesPage() {
               <span>┌ HERMES.PLG</span>
               <span>v0.5.1 ┐</span>
             </div>
-            <AsciiLens className="w-full" cols={52} color="#175c99" opacity={0.95} />
+            <AsciiLens className="w-full" cols={52} color="#9bd8ff" opacity={1} />
             <div className="lens-rig__hud lens-rig__hud--bot" aria-hidden="true">
               <span>└ LOCAL-FIRST</span>
               <span>OPEN SOURCE ┘</span>

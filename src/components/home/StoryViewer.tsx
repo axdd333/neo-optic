@@ -47,7 +47,9 @@ export function StoryViewer() {
           <button type="button" className="story-action" aria-controls="story-text"
             onClick={() => setShowFinding(!showFinding)}>
             {showFinding ? "Back to the story" : "See what Optic found"}
-            <span aria-hidden="true">{showFinding ? "←" : "→"}</span>
+            <span aria-hidden="true" className={showFinding ? "is-back" : undefined}>
+              <svg viewBox="0 0 24 24"><path d="M6.5 12h10M12 7l5 5-5 5" /></svg>
+            </span>
           </button>
           <div className="story-controls">
             <button type="button" aria-label="Previous story" onClick={() => step(-1)}>◀</button>
