@@ -1,18 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--next-font-plex-mono",
-  display: "swap",
-  weight: ["400", "600", "700"],
-  // If the webfont can't load, fall back to a real monospace, not an Arial-shaped stand-in.
-  fallback: ["ui-monospace", "SF Mono", "Menlo", "Consolas", "monospace"],
-  adjustFontFallback: false,
-});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tryoptic.cc";
 
@@ -69,7 +58,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={plexMono.variable}
       data-worker-busy="false"
       suppressHydrationWarning
     >

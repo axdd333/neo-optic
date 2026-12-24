@@ -22,15 +22,11 @@ export interface WindowProps extends Omit<React.HTMLAttributes<HTMLElement>, "ti
   backdrop?: React.ReactNode;
 }
 
-/**
- * OG double-ruled Turbo Vision window enhanced with 2x2 pixel-dithered
- * halftone drop shadow, surface texturing, and corner [■] frame glyph.
- */
 export function Window({
   title,
   titleAs = "div",
   titleAlign = "center",
-  titleRight,
+  titleRight: info,
   tone = "grey",
   as = "section",
   nested = false,
@@ -63,20 +59,15 @@ export function Window({
       )}
     >
       {backdrop}
-      {!nested && titleAlign !== "left" ? (
-        <span aria-hidden="true" className="win__corner">
-          [■]
-        </span>
-      ) : null}
       {title != null ? (
         <Legend
           id={legendId}
           className={cn("win__legend", titleAlign === "left" && "win__legend--left")}
         >
           {title}
+          {info != null ? <span className="win__aside">{info}</span> : null}
         </Legend>
       ) : null}
-      {titleRight != null ? <div className="win__aside">{titleRight}</div> : null}
       <div className="win__body">{children}</div>
     </Tag>
   );

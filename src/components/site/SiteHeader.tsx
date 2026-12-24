@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { buttonClass } from "./Button";
-import { HermesMarquee } from "./HermesBroadcast";
 import type { LinkItem, NavItem } from "./types";
 
 export const DEFAULT_NAV: NavItem[] = [
@@ -34,15 +33,6 @@ export interface SiteHeaderProps {
   brand?: string;
 }
 
-function Hot({ text }: { text: string }) {
-  return (
-    <>
-      <span className="hotkey">{text.charAt(0)}</span>
-      {text.slice(1)}
-    </>
-  );
-}
-
 const isActive = (pathname: string, href: string) =>
   href !== "/" && (pathname === href || pathname.startsWith(`${href}/`));
 
@@ -64,9 +54,7 @@ function useJoinClick(href: string) {
   );
 }
 
-/**
- * OG Grey Turbo-Vision menu bar with live CRT toggle + docked Optic for Hermes v0.5.1 marquee.
- */
+
 export function SiteHeader({
   items = DEFAULT_NAV,
   cta = DEFAULT_NAV_CTA,
@@ -77,7 +65,6 @@ export function SiteHeader({
 
   const [menu, setMenu] = React.useState<{ id: string; path: string } | null>(null);
   const [mobile, setMobile] = React.useState<string | null>(null);
-  const [crtOn, setCrtOn] = React.useState(true);
   const openId = menu?.path === pathname ? menu.id : null;
   const mobileOpen = mobile === pathname;
 
@@ -86,9 +73,7 @@ export function SiteHeader({
   const buttonRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
   const onJoin = useJoinClick(cta.href);
 
-  React.useEffect(() => {
-    document.documentElement.dataset.crt = crtOn ? "on" : "off";
-  }, [crtOn]);
+
 
   const close = React.useCallback((returnFocus?: string) => {
     setMenu(null);
@@ -150,21 +135,18 @@ export function SiteHeader({
     <header className="menubar">
       <div className="container-page menubar__inner">
         <Link href="/" className="menubar__brand" aria-label={`${brand} home`}>
-          <span aria-hidden="true" className="menubar__sys">
-            ≡
-          </span>
+          <span aria-hidden="true" className="menubar__sys" />
           <span className="menubar__word">{brand}</span>
         </Link>
 
         <nav aria-label="Primary" className="menubar__nav">
           <ul className="menubar__list">
-            {items.map((item, idx) => {
+            {items.filter((item) => item.href !== "/partners").map((item, idx) => {
               const id = `m${idx}`;
               const active =
                 isActive(pathname, item.href) ||
                 item.children?.some((c) => isActive(pathname, c.href));
               if (!item.children?.length) {
-                const isHermes = item.href === "/hermes";
                 return (
                   <li key={item.href} className="menubar__item">
                     <Link
@@ -173,9 +155,8 @@ export function SiteHeader({
                       aria-current={active ? "page" : undefined}
                     >
                       <span>
-                        <Hot text={item.text} />
+                        {item.text}
                       </span>
-                      {isHermes ? <span className="menubar__tag">v0.5.1</span> : null}
                     </Link>
                   </li>
                 );
@@ -213,7 +194,7 @@ export function SiteHeader({
                     }}
                   >
                     <span>
-                      <Hot text={item.text} />
+                      {item.text}
                     </span>
                     <span aria-hidden="true" className="menubar__caret">
                       ▼
@@ -237,7 +218,7 @@ export function SiteHeader({
                           onClick={() => setMenu(null)}
                         >
                           <span>
-                            <Hot text={c.text} />
+                            {c.text}
                           </span>
                         </Link>
                       </li>
@@ -249,19 +230,10 @@ export function SiteHeader({
           </ul>
         </nav>
 
-        <button
-          type="button"
-          className="menubar__crt"
-          aria-pressed={crtOn}
-          onClick={() => setCrtOn((v) => !v)}
-          aria-label={crtOn ? "Disable CRT scanline texture" : "Enable CRT scanline texture"}
-        >
-          CRT:{crtOn ? "ON" : "OFF"}
-        </button>
 
         <Link
           href={cta.href}
-          onClick={onJoin}
+          onClick={(e) => { setMobile(null); onJoin(e); }}
           className={cn(buttonClass({ size: "sm" }), "menubar__cta")}
         >
           {cta.text.startsWith("Join ") ? (
@@ -289,6 +261,7 @@ export function SiteHeader({
         id={`${baseId}-mobile`}
         aria-label="Primary (mobile)"
         className="container-page mobile-menu"
+        onClick={(event) => { if ((event.target as Element).closest("a")) setMobile(null); }}
         hidden={!mobileOpen}
       >
         <ul>
@@ -297,19 +270,16 @@ export function SiteHeader({
               {item.children?.length ? (
                 <>
                   <span className="menu__link" aria-hidden="true">
-                    <Hot text={item.text} />
+                    {item.text}
                   </span>
                   <ul className="mobile-menu__sub" aria-label={item.text}>
-                    {item.children.map((c, ci) => (
+                    {item.children.map((c) => (
                       <li key={c.href}>
                         <Link
                           href={c.href}
                           className="menu__link"
                           aria-current={isActive(pathname, c.href) ? "page" : undefined}
                         >
-                          <span aria-hidden="true" className="mobile-menu__tree">
-                            {ci === item.children!.length - 1 ? " └─" : " ├─"}
-                          </span>
                           <span>{c.text}</span>
                         </Link>
                       </li>
@@ -323,7 +293,7 @@ export function SiteHeader({
                   aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 >
                   <span>
-                    <Hot text={item.text} />
+                    {item.text}
                   </span>
                 </Link>
               )}
@@ -341,8 +311,6 @@ export function SiteHeader({
           {cta.text}
         </Link>
       </nav>
-
-      <HermesMarquee />
     </header>
   );
 }

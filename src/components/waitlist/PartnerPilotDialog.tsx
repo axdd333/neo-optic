@@ -34,7 +34,7 @@ export function PartnerPilotDialog({ trigger }: PartnerPilotDialogProps) {
         <Dialog.Content className="win tone-grey fixed left-1/2 top-1/2 z-50 w-[calc(100%-30px)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 focus:outline-none">
           <Dialog.Close asChild>
             <button type="button" aria-label="Close" className="win__close">
-              [■]
+              ×
             </button>
           </Dialog.Close>
           <div className="win__legend" aria-hidden="true">

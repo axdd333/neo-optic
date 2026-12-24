@@ -22,20 +22,13 @@ export interface BreadcrumbProps {
   className?: string;
 }
 
-/**
- * Breadcrumb as a DOS prompt: C:\OPTIC\TRUST>_ . Screen readers get the full
- * labels; the drive letter, separators and 8.3 names are visual only.
- */
-export function Breadcrumb({ items, cursor = true, className }: BreadcrumbProps) {
+export function Breadcrumb({ items, className }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className={cn("crumb", className)}>
       <ol>
-        <li aria-hidden="true" className="crumb__drive">
-          C:\
-        </li>
         {items.map((it, i) => {
           const last = i === items.length - 1;
-          const shown = it.short ?? dosName(it.label);
+          const shown = it.label;
           const visual = (
             <>
               <span aria-hidden="true">{shown}</span>
@@ -51,14 +44,7 @@ export function Breadcrumb({ items, cursor = true, className }: BreadcrumbProps)
                   {visual}
                 </span>
               )}
-              <span aria-hidden="true" className="crumb__sep">
-                {last ? ">" : "\\"}
-              </span>
-              {last && cursor ? (
-                <span aria-hidden="true" className="crumb__cursor">
-                  _
-                </span>
-              ) : null}
+              {!last && <span aria-hidden="true" className="crumb__sep">›</span>}
             </li>
           );
         })}

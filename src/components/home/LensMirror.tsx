@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { SampleReading, SectionTitle, Window } from "@/components/site";
-import { home, lensLabels, lensOrder, lenses } from "@/content";
+import { lensLabels, lensOrder, lenses } from "@/content";
 
 const ITEMS = lensOrder.map((id) => lenses[id]);
 
@@ -37,12 +37,8 @@ export function LensMirror() {
   const lens = ITEMS[active] ?? ITEMS[0]!;
 
   return (
-    <Window id="lenses" tone="grey" title={home.problem.eyebrow} aria-labelledby="gap-title" className="scroll-mt-24">
-      <SectionTitle
-        id="gap-title"
-        title={home.problem.title}
-        body={home.problem.body}
-      />
+    <Window id="lenses" tone="grey" title="Sample report" aria-labelledby="gap-title" className="scroll-mt-24">
+      <SectionTitle id="gap-title" title="Choose a reader" />
 
       <div className="mb-4 flex justify-center">
         <div role="tablist" aria-label="Choose a review lens" onKeyDown={onKeyDown} className="tabs">
