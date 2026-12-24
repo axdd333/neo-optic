@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
+import { Noto_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+
+// Closest match to the headline lettering in the approved Aqua mockup.
+const headline = Noto_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-headline",
+});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tryoptic.cc";
 
@@ -58,6 +66,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      className={headline.variable}
       data-worker-busy="false"
       suppressHydrationWarning
     >

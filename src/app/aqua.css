@@ -1,7 +1,7 @@
 /* Aqua desktop. The two wallpaper edges stay in view as the windows scroll. */
 :root {
   --ui: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Arial, sans-serif;
-  --head: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --head: var(--font-headline), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --page: min(82.3vw, 1320px);
   --rail: calc((100vw - var(--page)) / 2);
   --bar: clamp(48px, 3.8vw, 64px);
@@ -52,28 +52,29 @@ body::before {
 .menubar__brand {
   display: inline-flex;
   align-items: center;
-  gap: .34em;
-  font: 700 clamp(30px,2.8vw,46px)/1 var(--head);
+  gap: .4em;
+  font: 700 clamp(28px,2.65vw,43.5px)/1 var(--head);
   color: #09090a;
-  letter-spacing: -.063em;
+  letter-spacing: -.07em;
   text-decoration: none;
 }
 .menubar__brand:hover { color: #073b77; }
+.menubar__word { position: relative; top: -.11em; }
 .menubar__sys {
   display: block;
-  width: 1.06em;
-  height: 1.06em;
+  width: 1.12em;
+  height: 1.12em;
   background: url("/images/aqua/icon.webp") center/cover;
   border-radius: 50%;
   box-shadow: 0 1px 2px #13244170;
 }
 .menubar__nav {
-  margin-left: 2.65vw;
-  padding-left: 1.55vw;
+  margin-left: 3.03vw;
+  padding-left: 1.5vw;
   border-left: 1px solid #3a3b40;
   box-shadow: -1px 0 #fff;
 }
-.menubar__list { display: flex; gap: .5vw; align-items: center; }
+.menubar__list { display: flex; gap: min(1.8vw, 31px); align-items: center; }
 .menubar__item { position: relative; }
 .menubar__link, .menu__link {
   display: flex;
@@ -87,6 +88,7 @@ body::before {
   white-space: nowrap;
 }
 .menubar__caret { font-size: .76em; }
+.menubar__link { position: relative; top: -.15em; letter-spacing: -.02em; }
 .menubar__link:is(:hover,[aria-expanded="true"],[aria-current], [data-active]),
 a.menu__link:is(:hover,:focus-visible,[aria-current]) {
   background: linear-gradient(#539aff,#1c62cf);
@@ -224,8 +226,8 @@ a.menu__link:is(:hover,:focus-visible,[aria-current]) {
 }
 .optics-copy { padding: 3cqw 0 3cqw 5.1cqw; position: relative; z-index: 1; }
 .optics h1, .story-copy h2 {
-  font: 700 4.94cqw/1 var(--head);
-  letter-spacing: -.051em;
+  font: 680 4.67cqw/1.06 var(--head);
+  letter-spacing: -.04em;
   color: #161619;
   text-shadow: 0 1px 2px #0002;
 }
@@ -276,7 +278,7 @@ a.menu__link:is(:hover,:focus-visible,[aria-current]) {
   border: 1px solid #878d94;
 }
 .story-copy { padding: 2.65cqw 1.8cqw 1.7cqw 3.3cqw; align-self: stretch; display: flex; flex-direction: column; }
-.story-copy h2 { font-size: 3.76cqw; line-height: 1.08; }
+.story-copy h2 { font-size: 3.7cqw; line-height: 1.14; letter-spacing: -.034em; }
 .story-copy p { margin-top: 1.75cqw; }
 .story-action {
   display: flex;
@@ -337,10 +339,10 @@ a.menu__link:is(:hover,:focus-visible,[aria-current]) {
   .story-controls button { font-size: 17px; width: 48px; height: 38px; }
 }
 @media (max-width: 480px) {
-  .menubar__brand { font-size: 26px; }
+  .menubar__brand { font-size: 24.6px; }
   .menubar .btn { padding-inline: 11px; font-size: 14px; }
   .menubar__toggle { gap: 0; }
-  .menubar__toggle span { font: 21px/1 var(--head); }
+  .menubar__toggle span { font: 21px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; }
   .aqua-bar { font-size: 14px; padding-left: 40px; }
 }
 @media (max-width: 355px) {
@@ -355,6 +357,7 @@ a.menu__link:is(:hover,:focus-visible,[aria-current]) {
 .win__body { position: relative; padding: clamp(18px, 3.2vw, 52px); min-width: 0; }
 .win--flush > .win__body { padding: 0; }
 .win--nested, .panel {
+  min-width: 0;
   background: white;
   border: 1px solid #a2adbc;
   border-radius: 7px;
@@ -424,7 +427,7 @@ a.menu__link:is(:hover,:focus-visible,[aria-current]) {
   height: 23px;
   color: #440901;
   border: 1px solid #99281e;
-  font: 18px/1 var(--head);
+  font: 18px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .fgrid .win { display: flex; flex-direction: column; }
 .fgrid .win > .win__body { height: auto; flex: 1; }
