@@ -45,7 +45,7 @@ export function SectionTitle({
   as = "h2",
   id,
   align = "center",
-  flourish = true,
+  flourish = false,
   scrambleEyebrow,
   className,
 }: SectionTitleProps) {

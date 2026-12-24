@@ -62,7 +62,7 @@ export function SpotImage({
       alt={decorative ? "" : (alt ?? entry.alt)}
       width={size}
       height={size}
-      priority={priority}
+      preload={priority}
       sizes={`${size}px`}
       className={cn("spot-image", className)}
       style={{ width: size, height: size, maxWidth: "100%" }}

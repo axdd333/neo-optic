@@ -79,7 +79,7 @@ export function PageHero({
       <div className={cn("page-hero__inner", visual && "page-hero__inner--visual")}>
         <div className="page-hero__text">
           {breadcrumb ? <Breadcrumb items={breadcrumb} /> : null}
-          {eyebrow ? <Eyebrow scramble>{eyebrow}</Eyebrow> : null}
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
           <h1 id={headingId} className={titleFont === "serif" ? "display display--md" : "heading-mono"}>
             {title}
           </h1>

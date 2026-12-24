@@ -1,7 +1,6 @@
 import { contact, cta, ctaNotes, pageMeta } from "./site";
 import type {
   FaqItem,
-  Hero,
   Item,
   SampleCard,
   SectionIntro,
@@ -12,20 +11,11 @@ export const home = {
   meta: pageMeta.home,
 
   hero: {
-    eyebrow: "Optic · Early access",
-    title: "Read your footprint before others do.",
-    body: "Recruiters, landlords, investors, visa screeners and AI assistants all look you up. Optic shows you what they're likely to find and conclude, privately, with a calm plan for what to change.",
-    primary: { text: "Save my place", href: "/#join" },
-    secondary: { text: "See how it works", href: "/product" },
-    hermesNote: { text: "Live now: Optic for Hermes v0.5.1 plugin", href: "/hermes" },
-    trust: ["Your archives will stay on your device", "Nothing will be shared without your OK", "For yourself only · 18+"],
-  } satisfies Hero,
-
-  problem: {
-    eyebrow: "Why it matters",
-    title: "You know what you meant. A stranger only sees what's left.",
-    body: "You wrote it on a long night, about a bad week, and it still makes sense to you. The sentence hasn't changed. The reader has: a stranger with five minutes and your name, meeting it cold.",
-  } satisfies SectionIntro,
+    title: "What can people learn about you?",
+    body: "Optic shows you what a stranger could piece together from your posts, profiles and old accounts.",
+    primary: { text: "View a sample report", href: "#lenses" },
+    secondary: cta.join,
+  },
 
   howItWorks: {
     intro: {

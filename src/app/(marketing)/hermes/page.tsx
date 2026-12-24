@@ -23,7 +23,7 @@ export default function HermesPage() {
     <SiteMain>
       <PageHero
         tone="black"
-        windowTitle="★ OPTIC FOR HERMES · v0.5.1 ★"
+        windowTitle="Optic for Hermes 0.5.1"
         breadcrumb={[{ label: "Optic", href: "/" }, { label: "Hermes" }]}
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -32,14 +32,14 @@ export default function HermesPage() {
         primary={hero.primary}
         secondary={hero.secondary}
         crt
-        className="hermes-extreme"
+        className="hermes-page"
         visual={
           <div className="lens-rig w-full max-w-[300px]">
             <div className="lens-rig__hud lens-rig__hud--top" aria-hidden="true">
               <span>┌ HERMES.PLG</span>
               <span>v0.5.1 ┐</span>
             </div>
-            <AsciiLens className="w-full" cols={52} color="#55ff77" opacity={0.95} />
+            <AsciiLens className="w-full" cols={52} color="#175c99" opacity={0.95} />
             <div className="lens-rig__hud lens-rig__hud--bot" aria-hidden="true">
               <span>└ LOCAL-FIRST</span>
               <span>OPEN SOURCE ┘</span>
@@ -57,30 +57,29 @@ export default function HermesPage() {
         title={install.intro.eyebrow}
         titleRight="3 COMMANDS"
         backdrop={<CRTGlow />}
-        className="hermes-extreme"
+        className="hermes-page"
         aria-label={install.intro.title}
       >
-        <div className="hermes-hazard mb-4" aria-hidden="true" />
         <SectionTitle title={install.intro.title} />
         <ol className="m-0 list-none space-y-3 p-0">
-          <li className="border-2 border-solid border-[#808080] bg-[#0c0c0c] p-3">
-            <p className="m-0 mb-2 font-mono text-[12.5px] font-bold text-[#ffff55]">
+          <li className="panel">
+            <p className="m-0 mb-2 font-mono text-[12.5px] font-bold text-ink">
               [01] {install.steps[0].title}
             </p>
             <CopyCommand command={INSTALL_CMD} label="Copy install and enable command" />
           </li>
-          <li className="border-2 border-solid border-[#808080] bg-[#0c0c0c] p-3">
-            <p className="m-0 mb-1.5 font-mono text-[12.5px] font-bold text-[#ffff55]">
+          <li className="panel">
+            <p className="m-0 mb-1.5 font-mono text-[12.5px] font-bold text-ink">
               [02] {install.steps[1].title}
             </p>
-            <p className="m-0 mb-2 text-[12.5px] text-[#c0c0c0]">{install.steps[1].body}</p>
+            <p className="m-0 mb-2 text-[12.5px] text-muted">{install.steps[1].body}</p>
             <CopyCommand command="hermes optic run" label="Copy hermes optic run command" />
           </li>
-          <li className="border-2 border-solid border-[#808080] bg-[#0c0c0c] p-3">
-            <p className="m-0 mb-1.5 font-mono text-[12.5px] font-bold text-[#ffff55]">
+          <li className="panel">
+            <p className="m-0 mb-1.5 font-mono text-[12.5px] font-bold text-ink">
               [03] {install.steps[2].title}
             </p>
-            <p className="m-0 mb-2 text-[12.5px] text-[#c0c0c0]">{install.steps[2].body}</p>
+            <p className="m-0 mb-2 text-[12.5px] text-muted">{install.steps[2].body}</p>
             <div className="grid gap-2 sm:grid-cols-2">
               <CopyCommand command="hermes optic setup" label="Copy hermes optic setup command" />
               <CopyCommand command="hermes optic forget" label="Copy hermes optic forget command" />
