@@ -14,7 +14,7 @@ const INSTALL_CMD =
   "hermes plugins install https://github.com/tryoptic-cc/optic-hermes && hermes plugins enable optic";
 const REPO_URL = "https://github.com/tryoptic-cc/optic-hermes";
 
-/** Trigger the floating Optic for Hermes v0.5.1 Turbo Vision popup from anywhere. */
+/** Trigger the floating Optic for Hermes v1.0.0 Turbo Vision popup from anywhere. */
 export function openHermesPopup() {
   if (typeof window !== "undefined") {
     window.dispatchEvent(new CustomEvent(HERMES_OPEN_EVENT));
@@ -32,7 +32,7 @@ export function HermesMarquee() {
     <span className="hermes-marquee__segment">
       <span>
         OPTIC FOR HERMES{" "}
-        <strong className="text-[#ffff55]">v0.5.1 IS LIVE</strong>
+        <strong className="text-[#ffff55]">v1.0.0 IS LIVE</strong>
       </span>
       <span aria-hidden="true" className="hermes-marquee__sep">
         {"///"}
@@ -62,12 +62,12 @@ export function HermesMarquee() {
       className="hermes-marquee"
       data-paused={paused ? "true" : "false"}
       role="region"
-      aria-label="Optic for Hermes v0.5.1 release ticker"
+      aria-label="Optic for Hermes v1.0.0 release ticker"
     >
       <div className="container-page hermes-marquee__inner">
         <span className="hermes-marquee__tag">
           <span aria-hidden="true" className="hermes-marquee__dot" />
-          NEW · v0.5.1
+          NEW · v1.0.0
         </span>
 
         <div className="hermes-marquee__viewport">
@@ -76,7 +76,7 @@ export function HermesMarquee() {
             <span aria-hidden="true" className="hermes-marquee__segment">
               <span>
                 OPTIC FOR HERMES{" "}
-                <strong className="text-[#ffff55]">v0.5.1 IS LIVE</strong>
+                <strong className="text-[#ffff55]">v1.0.0 IS LIVE</strong>
               </span>
               <span className="hermes-marquee__sep">{"///"}</span>
               <span>Open-source footprint self-audit plugin for Hermes Agent (Nous Research)</span>
@@ -120,9 +120,9 @@ export function HermesMarquee() {
 type PopupTab = "install" | "how" | "cli";
 
 /**
- * Draggable OG Turbo-Vision double-ruled floating bulletin for Optic for Hermes v0.5.1.
+ * Draggable OG Turbo-Vision double-ruled floating bulletin for Optic for Hermes v1.0.0.
  * Dismissing hides it cleanly (zero floating corner dock overlap); re-openable via
- * the marquee [POPUP] button or footer [Hermes v0.5.1] button.
+ * the marquee [POPUP] button or footer [Hermes v1.0.0] button.
  */
 export function HermesPopup() {
   const pathname = usePathname() ?? "/";
@@ -222,7 +222,7 @@ export function HermesPopup() {
         [■]
       </button>
       <div id={titleId} className="win__legend">
-        ★ OPTIC FOR HERMES · v0.5.1 ★
+        ★ OPTIC FOR HERMES · v1.0.0 ★
       </div>
       <div className="win__aside">LIVE</div>
 

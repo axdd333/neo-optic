@@ -108,7 +108,7 @@ export const home = {
 
   hermes: {
     intro: {
-      eyebrow: "Available now · v0.5.1",
+      eyebrow: "Available now · v1.0.0",
       title: "Optic for Hermes.",
       body: "Our first release is live: an open-source plugin for Hermes Agent, the open-source AI agent by Nous Research. Ask your agent how your footprint reads, right where you already work.",
     } satisfies SectionIntro,

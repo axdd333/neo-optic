@@ -18,7 +18,7 @@ function formatNow() {
 
 /**
  * Living OG Turbo-Vision footer status bar:
- * shows real hovered/focused link targets on the left, Hermes v0.5.1 popup trigger
+ * shows real hovered/focused link targets on the left, Hermes v1.0.0 popup trigger
  * and a ticking real local clock on the right.
  */
 export function LiveStatusBar({ statusLine }: LiveStatusBarProps) {
@@ -88,7 +88,7 @@ export function LiveStatusBar({ statusLine }: LiveStatusBarProps) {
           className="site-footer__status-btn"
           onClick={openHermesPopup}
         >
-          [★ Hermes v0.5.1]
+          [★ Hermes v1.0.0]
         </button>
         <span className="site-footer__clock" aria-label="Local system clock">
           {clock}
