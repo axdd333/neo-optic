@@ -11,8 +11,8 @@ import { buttonClass } from "./Button";
 const HERMES_OPEN_EVENT = "optic:open-hermes-popup";
 const STORAGE_KEY = "optic_hermes_popup_dismissed_v051";
 const INSTALL_CMD =
-  "hermes plugins install https://github.com/axdd333/optic-hermes && hermes plugins enable optic";
-const REPO_URL = "https://github.com/axdd333/optic-hermes";
+  "hermes plugins install https://github.com/tryoptic-cc/optic-hermes && hermes plugins enable optic";
+const REPO_URL = "https://github.com/tryoptic-cc/optic-hermes";
 
 /** Trigger the floating Optic for Hermes v0.5.1 Turbo Vision popup from anywhere. */
 export function openHermesPopup() {
@@ -46,7 +46,7 @@ export function HermesMarquee() {
         {"///"}
       </span>
       <span className="hermes-marquee__cmd">
-        $ hermes plugins install https://github.com/axdd333/optic-hermes
+        $ hermes plugins install https://github.com/tryoptic-cc/optic-hermes
       </span>
       <span aria-hidden="true" className="hermes-marquee__sep">
         {"///"}
@@ -84,7 +84,7 @@ export function HermesMarquee() {
               <span>Local-first offline scan + optional on-device Qwen reads</span>
               <span className="hermes-marquee__sep">{"///"}</span>
               <span className="hermes-marquee__cmd">
-                $ hermes plugins install https://github.com/axdd333/optic-hermes
+                $ hermes plugins install https://github.com/tryoptic-cc/optic-hermes
               </span>
               <span className="hermes-marquee__sep">{"///"}</span>
               <span className="hermes-marquee__link">INSTALL &amp; DETAILS »</span>

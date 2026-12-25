@@ -15,7 +15,7 @@ import { toMetadata } from "@/lib/page-meta";
 export const metadata = toMetadata(hermes.meta);
 
 const INSTALL_CMD =
-  "hermes plugins install https://github.com/axdd333/optic-hermes && hermes plugins enable optic";
+  "hermes plugins install https://github.com/tryoptic-cc/optic-hermes && hermes plugins enable optic";
 
 export default function HermesPage() {
   const { hero, what, install, who, join, independence } = hermes;
@@ -23,7 +23,7 @@ export default function HermesPage() {
     <SiteMain>
       <PageHero
         tone="black"
-        windowTitle="Optic for Hermes 0.5.1"
+        windowTitle="Optic for Hermes 1.0.0"
         breadcrumb={[{ label: "Optic", href: "/" }, { label: "Hermes" }]}
         eyebrow={hero.eyebrow}
         title={hero.title}
@@ -37,7 +37,7 @@ export default function HermesPage() {
           <div className="lens-rig w-full max-w-[300px]">
             <div className="lens-rig__hud lens-rig__hud--top" aria-hidden="true">
               <span>┌ HERMES.PLG</span>
-              <span>v0.5.1 ┐</span>
+              <span>v1.0.0 ┐</span>
             </div>
             <AsciiLens className="w-full" cols={52} color="#9bd8ff" opacity={1} />
             <div className="lens-rig__hud lens-rig__hud--bot" aria-hidden="true">

@@ -3,7 +3,7 @@ import type { Item, Link, SectionIntro } from "./types";
 
 /** Scrolls to this page's own waitlist form, which tags signups as "hermes-plugin". */
 const joinAsHermesUser: Link = { text: "Join the web waitlist", href: "#join" };
-const pluginRepo: Link = { text: "Install from GitHub", href: "https://github.com/axdd333/optic-hermes" };
+const pluginRepo: Link = { text: "Install from GitHub", href: "https://github.com/tryoptic-cc/optic-hermes" };
 
 /**
  * Optic for Hermes: Optic ships first as an open-source plugin for Hermes Agent
@@ -13,7 +13,7 @@ export const hermes = {
   meta: pageMeta.hermes,
 
   hero: {
-    eyebrow: "Available now · v0.5.1",
+    eyebrow: "Available now · v1.0.0",
     title: "Optic for Hermes.",
     body: "Our first release is an open-source plugin for Hermes Agent. Ask your agent how your footprint reads, and get Optic's calm, evidence-first readout right where you already work.",
     primary: pluginRepo,
@@ -49,7 +49,7 @@ export const hermes = {
     steps: [
       {
         title: "Install and enable the plugin",
-        body: "hermes plugins install https://github.com/axdd333/optic-hermes && hermes plugins enable optic",
+        body: "hermes plugins install https://github.com/tryoptic-cc/optic-hermes && hermes plugins enable optic",
       },
       {
         title: "Run an audit in chat or CLI",

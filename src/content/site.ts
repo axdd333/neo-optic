@@ -132,7 +132,7 @@ export const pageMeta = {
   },
   hermes: {
     path: "/hermes",
-    title: "Optic for Hermes v0.5.1: available now",
+    title: "Optic for Hermes v1.0.0: available now",
     description:
       "Optic's open-source footprint audit plugin for Hermes Agent. Local first, available now on GitHub.",
   },
