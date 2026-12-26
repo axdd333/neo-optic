@@ -25,7 +25,7 @@ export const DEFAULT_FOOTER_GROUPS: FooterGroup[] = [
     links: [
       { text: "Company", href: "/company" },
       { text: "Partners", href: "/partners" },
-      { text: "Contact", href: "mailto:hello@optic.app" },
+      { text: "Contact", href: "mailto:hello@tryoptic.cc" },
     ],
   },
 ];

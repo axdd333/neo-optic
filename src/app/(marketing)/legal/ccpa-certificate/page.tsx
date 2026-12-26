@@ -42,10 +42,10 @@ export default function CcpaCertificatePage() {
           <p className="mt-1 text-[#A5AAA7]">
             Email:{" "}
             <a
-              href="mailto:privacy@optic.app"
+              href="mailto:privacy@tryoptic.cc"
               className="text-[#82C9B0] underline underline-offset-4"
             >
-              privacy@optic.app
+              privacy@tryoptic.cc
             </a>
           </p>
           <p className="mt-1 text-[#7A8781]">
