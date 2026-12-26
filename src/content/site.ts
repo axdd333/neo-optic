@@ -2,11 +2,11 @@ import type { FooterGroup, Link, NavItem, PageMeta } from "./types";
 
 export const siteName = "Optic";
 
+/** One shared inbox: hello@ is the only address confirmed to be read. */
 export const contact = {
   general: "hello@tryoptic.cc",
-  privacy: "privacy@tryoptic.cc",
-  /** Placeholder: confirm this inbox exists before launch. */
-  security: "security@tryoptic.cc",
+  privacy: "hello@tryoptic.cc",
+  security: "hello@tryoptic.cc",
 } as const;
 
 /* ── Global CTAs ────────────────────────────────────────────────────────── */
