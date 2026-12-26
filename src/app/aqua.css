@@ -457,6 +457,11 @@ a.menu__link:is(:hover,:focus-visible,[aria-current]) {
 .cmp .cmp__hl .cmp__yes { color: #fff; }
 .page-hero__text, .split > *, .site-footer__grid > * { min-width: 0; }
 .win__body { overflow-wrap: anywhere; }
+/* Contact rows keep each label and address whole; when a row is too narrow, the address moves to its own line. */
+.win__body .kv__label { min-width: min-content; overflow-wrap: break-word; }
+.kv__row:has(a[href^="mailto:"]) { flex-wrap: wrap; row-gap: 0; }
+.kv__row:has(a[href^="mailto:"]) .kv__lead { min-width: 1ch; }
+.kv__row:has(a[href^="mailto:"]) .kv__value { margin-left: auto; white-space: nowrap; }
 @media (max-width: 480px) {
   .menubar .menubar__toggle { font-size: 0; }
 }

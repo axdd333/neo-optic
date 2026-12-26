@@ -3,10 +3,10 @@ import type { FooterGroup, Link, NavItem, PageMeta } from "./types";
 export const siteName = "Optic";
 
 export const contact = {
-  general: "hello@optic.app",
-  privacy: "privacy@optic.app",
+  general: "hello@tryoptic.cc",
+  privacy: "privacy@tryoptic.cc",
   /** Placeholder: confirm this inbox exists before launch. */
-  security: "security@optic.app",
+  security: "security@tryoptic.cc",
 } as const;
 
 /* ── Global CTAs ────────────────────────────────────────────────────────── */
