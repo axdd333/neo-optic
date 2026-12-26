@@ -49,7 +49,7 @@ export default function CcpaCertificatePage() {
             </a>
           </p>
           <p className="mt-1 text-[#7A8781]">
-            Response SLA: Acknowledgment within 24 hours; resolution within 15
+            Response SLA: Acknowledgment within 48 hours; resolution within 15
             days.
           </p>
         </div>
